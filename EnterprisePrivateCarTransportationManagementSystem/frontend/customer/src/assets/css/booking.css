@@ -1,0 +1,903 @@
+/* =========================================
+   BOOKING PAGE
+========================================= */
+
+.booking-page {
+    min-height: 100vh;
+    padding: 25px 20px 40px;
+    background: var(--background-color);
+}
+
+.booking-page .booking-container {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.booking-page .booking-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 20px;
+}
+
+.booking-page .booking-eyebrow {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--primary-dark);
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.4px;
+}
+
+.booking-page .booking-header h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 29px;
+    font-weight: 800;
+    letter-spacing: -0.7px;
+}
+
+.booking-page .booking-header p {
+    margin: 5px 0 0;
+    color: var(--muted-color);
+    font-size: 13px;
+}
+
+.booking-page .booking-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 9px 13px;
+    color: var(--primary-dark);
+    background: rgba(110, 219, 161, 0.12);
+    border: 1px solid rgba(110, 219, 161, 0.25);
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.booking-page .header-badge-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 20px;
+    height: 20px;
+    background: var(--primary-color);
+    color: #15452d;
+    border-radius: 50%;
+    font-size: 12px;
+}
+
+/* Booking Information Notice - Pumpkin Glass */
+
+.booking-information-notice {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+
+    background: rgba(255, 165, 0, 0.10);
+    border: 1px solid rgba(255, 152, 0, 0.30);
+    border-radius: 14px;
+
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+    box-shadow: 0 4px 16px rgba(255, 152, 0, 0.08);
+}
+
+.booking-notice-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+}
+
+.booking-notice-icon {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: rgba(255, 152, 0, 0.18);
+    color: #e87900;
+
+    border: 1px solid rgba(255, 152, 0, 0.25);
+    border-radius: 10px;
+    font-size: 19px;
+}
+
+.booking-notice-content {
+    flex: 1;
+}
+
+.booking-notice-content strong {
+    display: block;
+    color: #b85c00;
+    font-size: 14px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.booking-notice-content p {
+    color: #79512c;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+.booking-notice-divider {
+    height: 1px;
+    background: rgba(255, 152, 0, 0.25);
+    margin: 0;
+}
+
+
+/* Dark Mode - Pumpkin Glass */
+
+[data-bs-theme="dark"] .booking-information-notice {
+    background: rgba(255, 140, 0, 0.10);
+    border-color: rgba(255, 167, 38, 0.25);
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.15);
+}
+
+[data-bs-theme="dark"] .booking-notice-icon {
+    background: rgba(255, 152, 0, 0.16);
+    color: #ffb74d;
+    border-color: rgba(255, 183, 77, 0.25);
+}
+
+[data-bs-theme="dark"] .booking-notice-content strong {
+    color: #ffb74d;
+}
+
+[data-bs-theme="dark"] .booking-notice-content p {
+    color: #e2c6a5;
+}
+
+[data-bs-theme="dark"] .booking-notice-divider {
+    background: rgba(255, 183, 77, 0.22);
+}
+
+
+/* Mobile Responsive */
+
+@media (max-width: 576px) {
+    .booking-information-notice {
+        padding: 15px;
+        gap: 14px;
+    }
+
+    .booking-notice-icon {
+        width: 38px;
+        height: 38px;
+        min-width: 38px;
+        font-size: 17px;
+    }
+
+    .booking-notice-content strong {
+        font-size: 13px;
+    }
+
+    .booking-notice-content p {
+        font-size: 12px;
+    }
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.booking-page .booking-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 310px;
+    align-items: start;
+    gap: 16px;
+}
+
+/* =========================================
+   CARDS
+========================================= */
+
+.booking-page .booking-form-card,
+.booking-page .booking-summary-card {
+    min-width: 0;
+    background: var(--card-background);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+}
+
+.booking-page .booking-form-card {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 16px;
+    padding: 20px;
+}
+
+/* =========================================
+   BOOKING SUMMARY - LAYOUT FIX
+========================================= */
+
+.booking-page .booking-summary-card {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+
+    grid-template-columns: minmax(0, 1fr) !important;
+    grid-auto-flow: row !important;
+
+    position: sticky;
+    top: 85px;
+
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+
+    padding: 19px;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Every direct summary section occupies full width */
+
+.booking-page .booking-summary-card > * {
+    width: 100%;
+    min-width: 0;
+    max-width: 100%;
+    flex: 0 0 auto;
+    box-sizing: border-box;
+}
+
+/* =========================================
+   FORM SECTIONS
+========================================= */
+
+.booking-page .booking-section {
+    min-width: 0;
+    padding-bottom: 17px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.booking-page .booking-section:last-child {
+    padding-bottom: 0;
+    margin-bottom: 0;
+    border-bottom: none;
+}
+
+.booking-page .booking-section.section-full {
+    grid-column: 1 / -1;
+}
+
+.booking-page .booking-section.section-half {
+    grid-column: span 1;
+}
+
+.booking-page .section-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 13px;
+}
+
+.booking-page .section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    flex-shrink: 0;
+    color: var(--primary-dark);
+    background: rgba(110, 219, 161, 0.16);
+    border-radius: 9px;
+    font-size: 12px;
+    font-weight: 800;
+}
+
+.booking-page .section-heading h3 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 16px;
+    font-weight: 750;
+}
+
+.booking-page .section-heading p {
+    margin: 3px 0 0;
+    color: var(--muted-color);
+    font-size: 12px;
+}
+
+/* =========================================
+   FORM GRID
+========================================= */
+
+.booking-page .booking-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+}
+
+.booking-page .travel-grid {
+    grid-template-columns:
+        minmax(0, 1.2fr)
+        minmax(0, 1fr)
+        minmax(105px, 0.65fr);
+}
+
+/* =========================================
+   INPUTS
+========================================= */
+
+.booking-page .form-group {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.booking-page .form-group label {
+    margin-bottom: 6px;
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.booking-page .optional-label {
+    margin-left: 5px;
+    color: var(--muted-color);
+    font-size: 11px;
+    font-weight: 400;
+}
+
+.booking-page .form-group input,
+.booking-page .form-group select,
+.booking-page .form-group textarea {
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    color: var(--text-color);
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 9px;
+    outline: none;
+    font-family: inherit;
+    font-size: 13px;
+    line-height: 1.4;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.booking-page .form-group input,
+.booking-page .form-group select {
+    height: 43px;
+}
+
+.booking-page .form-group textarea {
+    min-height: 43px;
+    resize: vertical;
+}
+
+.booking-page .form-group input:focus,
+.booking-page .form-group select:focus,
+.booking-page .form-group textarea:focus {
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 3px var(--accent-light);
+}
+
+.booking-page .form-group input::placeholder,
+.booking-page .form-group textarea::placeholder {
+    color: var(--muted-color);
+    opacity: 0.75;
+}
+
+.booking-page .form-group small {
+    margin-top: 5px;
+    color: var(--muted-color);
+    font-size: 11px;
+}
+
+/* =========================================
+   FARE TYPE
+========================================= */
+
+.booking-page .fare-type-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.booking-page .fare-type-option {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 13px;
+    background: var(--background-color);
+    border: 1px solid var(--border-color);
+    border-radius: 11px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.booking-page .fare-type-option:hover {
+    border-color: var(--accent-color);
+    transform: translateY(-1px);
+}
+
+.booking-page .fare-type-option.selected {
+    background: rgba(242, 140, 40, 0.08);
+    border-color: var(--accent-color);
+    box-shadow: 0 0 0 1px rgba(242, 140, 40, 0.12);
+}
+
+.booking-page .fare-type-option input {
+    width: 15px;
+    height: 15px;
+    margin: 3px 0 0;
+    accent-color: var(--accent-color);
+    flex-shrink: 0;
+}
+
+.booking-page .fare-option-content {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+}
+
+.booking-page .fare-option-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 7px;
+}
+
+.booking-page .fare-option-content strong {
+    color: var(--text-color);
+    font-size: 14px;
+    font-weight: 750;
+}
+
+.booking-page .fare-option-icon {
+    font-size: 17px;
+}
+
+.booking-page .fare-option-content > span {
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   FARE NOTICE
+========================================= */
+
+.booking-page .fare-type-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin-top: 10px;
+    padding: 11px 12px;
+    background: rgba(110, 219, 161, 0.08);
+    border: 1px solid rgba(110, 219, 161, 0.2);
+    border-radius: 9px;
+}
+
+.booking-page .notice-icon {
+    color: var(--primary-dark);
+    font-size: 16px;
+}
+
+.booking-page .fare-type-notice strong {
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.booking-page .fare-type-notice p {
+    margin: 4px 0 0;
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   SUMMARY HEADER
+========================================= */
+
+.booking-page .booking-summary-card .summary-header {
+    display: block;
+    width: 100%;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.booking-page .summary-label {
+    color: var(--primary-dark);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.2px;
+}
+
+.booking-page .summary-header h3 {
+    margin: 6px 0 4px;
+    color: var(--text-color);
+    font-size: 20px;
+    font-weight: 800;
+}
+
+.booking-page .summary-header p {
+    margin: 0;
+    color: var(--muted-color);
+    font-size: 12px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ROUTE
+========================================= */
+
+.booking-page .booking-summary-card .summary-route {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    gap: 11px;
+    width: 100%;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.booking-page .route-dot {
+    width: 9px;
+    height: 9px;
+    margin-top: 5px;
+    flex-shrink: 0;
+    background: var(--primary-color);
+    border-radius: 50%;
+    box-shadow: 0 0 0 4px rgba(110, 219, 161, 0.13);
+}
+
+.booking-page .summary-route div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    min-width: 0;
+    flex: 1;
+}
+
+.booking-page .summary-route small {
+    color: var(--muted-color);
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.8px;
+}
+
+.booking-page .summary-route strong {
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 750;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   SUMMARY DETAILS
+========================================= */
+
+.booking-page .booking-summary-card .summary-details {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.booking-page .booking-summary-card .summary-row {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+    gap: 9px;
+    width: 100%;
+    padding: 7px 0;
+}
+
+.booking-page .summary-row span {
+    color: var(--muted-color);
+    font-size: 12px;
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-page .summary-row strong {
+    max-width: 65%;
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================
+   FARE
+========================================= */
+
+.booking-page .booking-summary-card .summary-fare {
+    display: block;
+    width: 100%;
+    padding: 16px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.booking-page .summary-fare > span {
+    display: block;
+    margin-bottom: 7px;
+    color: var(--muted-color);
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.booking-page .fare-amount {
+    display: block;
+    color: var(--accent-color);
+    font-size: 25px;
+    font-weight: 850;
+    letter-spacing: -0.6px;
+    overflow-wrap: anywhere;
+}
+
+.booking-page .fare-loading {
+    display: block;
+    color: var(--muted-color);
+    font-size: 15px;
+}
+
+.booking-page .fare-unavailable {
+    display: block;
+    color: #dc6b6b;
+    font-size: 13px;
+}
+
+.booking-page .fare-help-text,
+.booking-page .fare-error-message {
+    margin: 7px 0 0;
+    color: var(--muted-color);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.booking-page .fare-error-message {
+    color: #dc6b6b;
+}
+
+/* =========================================
+   PAYMENT INFO
+========================================= */
+
+.booking-page .booking-summary-card .summary-payment {
+    display: block;
+    width: 100%;
+    padding: 14px 0;
+}
+
+.booking-page .payment-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    width: 100%;
+}
+
+.booking-page .payment-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 23px;
+    height: 23px;
+    flex-shrink: 0;
+    color: var(--primary-dark);
+    background: rgba(110, 219, 161, 0.17);
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 800;
+}
+
+.booking-page .payment-info > div {
+    flex: 1;
+    min-width: 0;
+}
+
+.booking-page .payment-info strong {
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.booking-page .payment-info p {
+    margin: 4px 0 0;
+    color: var(--muted-color);
+    font-size: 11px;
+    line-height: 1.55;
+}
+
+/* =========================================
+   ERROR
+========================================= */
+
+.booking-page .booking-summary-card .booking-error-message {
+    display: block;
+    width: 100%;
+    margin-bottom: 11px;
+    padding: 10px;
+    color: #c0392b;
+    background: rgba(220, 53, 69, 0.08);
+    border: 1px solid rgba(220, 53, 69, 0.2);
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* =========================================
+   BUTTON
+========================================= */
+
+.booking-page .booking-summary-card .booking-submit-btn {
+    display: block;
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 14px;
+    color: #ffffff;
+    background: var(--accent-color);
+    border: none;
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.booking-page .booking-submit-btn:hover:not(:disabled) {
+    background: var(--accent-hover);
+    color: #ffffff;
+    transform: translateY(-1px);
+    box-shadow: 0 5px 13px rgba(242, 140, 40, 0.2);
+}
+
+.booking-page .booking-submit-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.booking-page .booking-summary-card .summary-footer {
+    display: block;
+    width: 100%;
+    margin: 9px 0 0;
+    color: var(--muted-color);
+    font-size: 10px;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* =========================================
+   DARK MODE
+   Uses global ThemeContext
+========================================= */
+
+[data-theme="dark"] .booking-page .booking-form-card,
+[data-theme="dark"] .booking-page .booking-summary-card {
+    background: var(--card-background);
+    border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-theme="dark"] .booking-page .form-group input,
+[data-theme="dark"] .booking-page .form-group select,
+[data-theme="dark"] .booking-page .form-group textarea {
+    background: rgba(255, 255, 255, 0.04);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .booking-page .fare-type-option {
+    background: rgba(255, 255, 255, 0.035);
+    border-color: rgba(255, 255, 255, 0.1);
+}
+
+[data-theme="dark"] .booking-page .fare-type-option.selected {
+    background: rgba(242, 140, 40, 0.10);
+    border-color: var(--accent-color);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 900px) {
+    .booking-page .booking-container {
+        max-width: 760px;
+    }
+
+    .booking-page .booking-layout {
+        grid-template-columns: minmax(0, 1fr) 290px;
+        gap: 13px;
+    }
+
+    .booking-page .booking-form-card {
+        padding: 16px;
+        gap: 0 12px;
+    }
+
+    .booking-page .travel-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .booking-page .booking-summary-card {
+        padding: 16px;
+    }
+}
+
+@media (max-width: 720px) {
+    .booking-page .booking-container {
+        max-width: 560px;
+    }
+
+    .booking-page .booking-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-page .booking-summary-card {
+        position: static;
+        grid-row: 1;
+    }
+
+    .booking-page .booking-form-card {
+        grid-row: 2;
+    }
+}
+
+@media (max-width: 520px) {
+    .booking-page {
+        padding: 18px 11px 30px;
+    }
+
+    .booking-page .booking-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 9px;
+    }
+
+    .booking-page .booking-header h2 {
+        font-size: 25px;
+    }
+
+    .booking-page .booking-header-badge {
+        display: none;
+    }
+
+    .booking-page .booking-form-card {
+        grid-template-columns: 1fr;
+        padding: 14px;
+    }
+
+    .booking-page .booking-section.section-half,
+    .booking-page .booking-section.section-full {
+        grid-column: 1 / -1;
+    }
+
+    .booking-page .travel-grid,
+    .booking-page .fare-type-options {
+        grid-template-columns: 1fr;
+    }
+
+    .booking-page .booking-form-card,
+    .booking-page .booking-summary-card {
+        border-radius: 12px;
+    }
+
+    .booking-page .section-heading h3 {
+        font-size: 15px;
+    }
+
+    .booking-page .form-group input,
+    .booking-page .form-group select,
+    .booking-page .form-group textarea {
+        font-size: 13px;
+    }
+}

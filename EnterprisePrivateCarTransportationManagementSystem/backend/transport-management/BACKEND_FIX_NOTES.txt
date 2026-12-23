@@ -1,0 +1,44 @@
+BACKEND FIX NOTES
+
+Files changed:
+1. src/main/java/com/transport_management/entity/Booking.java
+2. src/main/java/com/transport_management/serviceImpl/BookingServiceImpl.java
+3. src/main/java/com/transport_management/serviceImpl/PaymentServiceImpl.java
+4. src/main/java/com/transport_management/serviceImpl/TripServiceImpl.java
+5. src/main/java/com/transport_management/controller/PaymentController.java
+6. src/main/java/com/transport_management/controller/TripController.java
+7. src/main/java/com/transport_management/controller/VehicleQueueController.java
+
+Implemented booking/fare rules:
+- PER_PASSENGER is allowed even when a customer books for one passenger.
+- WHOLE_CAR can be selected for a private-car rental.
+- New booking fare is calculated by the backend; frontend totalFare is ignored.
+- At trip assignment, a single one-person PER_PASSENGER booking is repriced to wholeCarFare if no other booking joins.
+- Multiple PER_PASSENGER bookings can be grouped, subject to vehicle capacity.
+- WHOLE_CAR bookings cannot be grouped with any other booking.
+- A single PER_PASSENGER booking containing 2-4 people keeps per-passenger pricing.
+- If trip grouping changes the final fare, completed payments are credited against the new fare.
+- A pending online payment is marked FAILED if the fare changes, so the customer can submit a payment for the updated outstanding amount.
+- Booking payment status is updated after successful cash payment, online verification, and refund.
+- A trip cannot start or complete unless all assigned bookings are CONFIRMED and PAID.
+- Completing a trip also marks its confirmed bookings COMPLETED.
+- Payment booking access is checked against the logged-in customer; gate staff can manage payments.
+- Controller permissions for payment, trip and vehicle queue management use GATE/CUSTOMER/DRIVER roles rather than ADMIN/USER.
+
+Important workflow:
+1. Customer creates a booking. Initial fare is calculated on the backend.
+2. Customer may pay the initial outstanding amount.
+3. Gate staff groups compatible bookings and creates a trip.
+4. Backend recalculates each booking's final fare based on the actual grouping.
+5. If the final fare is higher than the amount already paid, the booking becomes UNPAID and the customer must pay the outstanding balance.
+6. Gate staff verifies payment and confirms the booking.
+7. Driver/gate can start the trip only when every booking is CONFIRMED and PAID.
+
+Database:
+- No new entity fields or enum values were added.
+- Booking.total_fare remains NOT NULL in the database; the Java @NotNull validation was removed so the server can calculate it before saving.
+- No SQL migration is expected for these source changes, assuming the existing schema matches the supplied entities.
+
+Build verification:
+- Maven tests could not be executed in this environment because Maven was not installed and the Maven wrapper could not download its distribution.
+- Please run: ./mvnw clean test (Windows: mvnw.cmd clean test) in your local project.

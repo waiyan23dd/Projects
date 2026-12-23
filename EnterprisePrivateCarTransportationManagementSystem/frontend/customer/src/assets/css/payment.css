@@ -1,0 +1,860 @@
+/* =========================================
+   PAYMENT PAGE
+========================================= */
+
+.payment-page {
+    min-height: 100vh;
+    padding: 30px 20px 50px;
+    background: var(--background-color);
+}
+
+.payment-container {
+    width: 100%;
+    max-width: 1180px;
+    margin: 0 auto;
+}
+
+/* =========================================
+   HEADER
+========================================= */
+
+.payment-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.payment-eyebrow {
+    display: inline-block;
+    margin-bottom: 9px;
+    color: #218653;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.7px;
+}
+
+.payment-header h2 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 30px;
+    font-weight: 800;
+}
+
+.payment-header p {
+    margin: 7px 0 0;
+    color: var(--secondary-text);
+    font-size: 14px;
+}
+
+.payment-header-badge {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    padding: 11px 16px;
+    border: 1px solid rgba(110, 219, 161, 0.4);
+    border-radius: 30px;
+    background: rgba(110, 219, 161, 0.12);
+    color: #218653;
+    font-size: 13px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+.payment-header-badge span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: #6EDBA1;
+    color: #fff;
+    font-size: 12px;
+}
+
+/* =========================================
+   MAIN LAYOUT
+========================================= */
+
+.payment-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(300px, 0.85fr);
+    align-items: start;
+    gap: 24px;
+}
+
+/* =========================================
+   PAYMENT FORM CARD
+========================================= */
+
+.payment-form-card,
+.payment-summary-card {
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    background: var(--card-background);
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+}
+
+.payment-form-card {
+    padding: 28px;
+}
+
+.payment-section-heading {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 22px;
+}
+
+.payment-section-number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 35px;
+    height: 35px;
+    border-radius: 11px;
+    background: rgba(110, 219, 161, 0.17);
+    color: #218653;
+    font-size: 13px;
+    font-weight: 800;
+}
+
+.payment-section-heading h3 {
+    margin: 0;
+    color: var(--text-color);
+    font-size: 17px;
+    font-weight: 750;
+}
+
+.payment-section-heading p {
+    margin: 4px 0 0;
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+/* =========================================
+   PAYMENT METHODS
+========================================= */
+
+.payment-method-options {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+.payment-method-option {
+    position: relative;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    border-radius: 13px;
+    background: var(--card-background);
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.payment-method-option:hover {
+    border-color: #F28C28;
+    background: rgba(242, 140, 40, 0.045);
+}
+
+.payment-method-option.selected {
+    border-color: #F28C28;
+    background: rgba(242, 140, 40, 0.10);
+    box-shadow: 0 0 0 2px rgba(242, 140, 40, 0.12);
+}
+
+.payment-method-option input {
+    width: 15px;
+    height: 15px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: #F28C28;
+    cursor: pointer;
+}
+
+.payment-method-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    width: 39px;
+    height: 39px;
+    border-radius: 11px;
+    background: rgba(110, 219, 161, 0.18);
+    color: #218653;
+    font-size: 17px;
+    font-weight: 800;
+}
+
+.payment-method-option > span:last-child {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+
+.payment-method-option strong {
+    color: var(--text-color);
+    font-size: 13px;
+    font-weight: 750;
+}
+
+.payment-method-option small {
+    color: var(--secondary-text);
+    font-size: 10px;
+}
+
+/* =========================================
+   TRANSACTION INFORMATION
+========================================= */
+
+.payment-reference-heading {
+    margin-top: 5px;
+}
+
+.payment-form-card .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 20px;
+}
+
+.payment-form-card .form-group label {
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 700;
+}
+
+.payment-form-card .form-group input {
+    width: 100%;
+    min-height: 45px;
+    padding: 11px 13px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    outline: none;
+    background: var(--background-color);
+    color: var(--text-color);
+    font-family: inherit;
+    font-size: 13px;
+    transition: 0.2s ease;
+}
+
+.payment-form-card .form-group input:focus {
+    border-color: #F28C28;
+    box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.13);
+}
+
+.payment-form-card .form-group input::placeholder {
+    color: var(--secondary-text);
+    opacity: 0.7;
+}
+
+.payment-form-card .form-group small {
+    color: var(--secondary-text);
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+/* =========================================
+   PAYMENT NOTICE
+========================================= */
+
+.payment-notice {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin: 22px 0;
+    padding: 15px;
+    border: 1px solid rgba(110, 219, 161, 0.35);
+    border-radius: 12px;
+    background: rgba(110, 219, 161, 0.09);
+}
+
+.payment-notice > span {
+    color: #218653;
+    font-size: 19px;
+    font-weight: 800;
+}
+
+.payment-notice strong {
+    display: block;
+    margin-bottom: 5px;
+    color: var(--text-color);
+    font-size: 12px;
+}
+
+.payment-notice p {
+    margin: 0;
+    color: var(--secondary-text);
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   BUTTONS
+========================================= */
+
+.payment-submit-btn,
+.payment-back-btn {
+    width: 100%;
+    min-height: 46px;
+    border-radius: 11px;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.payment-submit-btn {
+    border: 1px solid #F28C28;
+    background: linear-gradient(135deg, #F28C28, #F5A044);
+    color: #fff;
+}
+
+.payment-submit-btn:hover:not(:disabled) {
+    border-color: #E77917;
+    background: linear-gradient(135deg, #E77917, #F28C28);
+    transform: translateY(-1px);
+    box-shadow: 0 5px 15px rgba(242, 140, 40, 0.25);
+}
+
+.payment-submit-btn:disabled {
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+.payment-back-btn {
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+    background: transparent;
+    color: var(--text-color);
+}
+
+.payment-back-btn:hover {
+    border-color: #6EDBA1;
+    color: #218653;
+    background: rgba(110, 219, 161, 0.06);
+}
+
+/* =========================================
+   BOOKING SUMMARY
+========================================= */
+
+.payment-summary-card {
+    position: sticky;
+    top: 25px;
+    overflow: hidden;
+}
+
+.payment-summary-header {
+    padding: 24px 23px 20px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.payment-summary-header > span {
+    color: #218653;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+}
+
+.payment-summary-header h3 {
+    margin: 8px 0 0;
+    color: var(--text-color);
+    font-size: 19px;
+    font-weight: 800;
+}
+
+/* BOOKING ID */
+
+.payment-booking-id {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 20px 22px 0;
+    padding: 13px;
+    border-radius: 10px;
+    background: rgba(110, 219, 161, 0.1);
+}
+
+.payment-booking-id small {
+    color: var(--secondary-text);
+    font-size: 10px;
+    font-weight: 750;
+    letter-spacing: 1px;
+}
+
+.payment-booking-id strong {
+    color: #218653;
+    font-size: 16px;
+    font-weight: 800;
+}
+
+/* SUMMARY DETAILS */
+
+.payment-summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: 17px;
+    padding: 22px;
+}
+
+.payment-summary-details > div {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.payment-summary-details span {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.payment-summary-details strong {
+    max-width: 60%;
+    color: var(--text-color);
+    font-size: 12px;
+    font-weight: 700;
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.payment-summary-details .payment-pending-status {
+    color: #d99a25;
+}
+
+/* TOTAL AMOUNT */
+
+.payment-total {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0 22px;
+    padding: 20px 0;
+    border-top: 1px dashed var(--border-color);
+    border-bottom: 1px dashed var(--border-color);
+}
+
+.payment-total span {
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.payment-total strong {
+    color: #218653;
+    font-size: 27px;
+    font-weight: 850;
+    overflow-wrap: anywhere;
+}
+
+.payment-summary-footer {
+    margin: 0;
+    padding: 17px 22px 22px;
+    color: var(--secondary-text);
+    font-size: 11px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   EMPTY BOOKING
+========================================= */
+
+.payment-empty-card {
+    width: 100%;
+    max-width: 460px;
+    margin: 100px auto;
+    padding: 35px;
+    border: 1px solid var(--border-color);
+    border-radius: 18px;
+    background: var(--card-background);
+    text-align: center;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.045);
+}
+
+.payment-empty-card h2 {
+    margin: 0 0 10px;
+    color: var(--text-color);
+    font-size: 22px;
+}
+
+.payment-empty-card p {
+    margin: 0 0 22px;
+    color: var(--secondary-text);
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+.payment-empty-card button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 9px;
+    background: #F28C28;
+    color: #fff;
+    font-size: 13px;
+    font-weight: 750;
+    cursor: pointer;
+}
+
+.payment-empty-card button:hover {
+    background: #E77917;
+}
+
+.payment-method-info {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.payment-method-info strong {
+  font-size: 14px;
+}
+
+.payment-method-info small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.payment-method-info .payment-account {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+/* =========================================
+   TABLET
+========================================= */
+
+@media (max-width: 900px) {
+    .payment-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .payment-summary-card {
+        position: static;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 576px) {
+    .payment-page {
+        padding: 22px 13px 35px;
+    }
+
+    .payment-header {
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 14px;
+        margin-bottom: 22px;
+    }
+
+    .payment-header h2 {
+        font-size: 24px;
+    }
+
+    .payment-header p {
+        font-size: 12px;
+    }
+
+    .payment-form-card {
+        padding: 19px 15px;
+        border-radius: 15px;
+    }
+
+    .payment-method-options {
+        grid-template-columns: 1fr;
+        gap: 9px;
+    }
+
+    .payment-method-option {
+        padding: 12px;
+    }
+
+    .payment-section-heading h3 {
+        font-size: 15px;
+    }
+
+    .payment-section-heading p {
+        font-size: 11px;
+    }
+
+    .payment-summary-header {
+        padding: 20px 17px;
+    }
+
+    .payment-summary-details {
+        padding: 19px 17px;
+    }
+
+    .payment-booking-id {
+        margin-right: 17px;
+        margin-left: 17px;
+    }
+
+    .payment-total {
+        margin-right: 17px;
+        margin-left: 17px;
+    }
+
+    .payment-summary-footer {
+        padding: 15px 17px 19px;
+    }
+
+    .payment-total strong {
+        font-size: 24px;
+    }
+}
+
+/* =========================================
+   TRANSACTION IMAGE
+========================================= */
+
+.transaction-image-group {
+    margin-top: 22px;
+}
+
+.transaction-image-group input[type="file"] {
+    width: 100%;
+    padding: 12px;
+    border: 1px dashed var(--border-color);
+    border-radius: 10px;
+    background: var(--card-background);
+    color: var(--text-color);
+    cursor: pointer;
+}
+
+.transaction-image-group input[type="file"]:focus {
+    border-color: #F28C28;
+    box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.12);
+}
+
+.transaction-image-group small {
+    display: block;
+    margin-top: 8px;
+    color: var(--secondary-text);
+    font-size: 12px;
+}
+
+.transaction-image-preview {
+    margin-top: 16px;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.transaction-image-preview img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    max-height: 250px;
+    margin: 0 auto;
+    object-fit: contain;
+    border-radius: 8px;
+}
+
+.transaction-image-info {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.transaction-image-info span {
+    font-size: 12px;
+    color: var(--secondary-text);
+    overflow-wrap: anywhere;
+}
+
+.transaction-image-info button {
+    padding: 8px 14px;
+    border: none;
+    border-radius: 7px;
+    background: #dc3545;
+    color: white;
+    cursor: pointer;
+}
+
+/* =========================================
+   PAYMENT SUCCESS PAGE
+========================================= */
+
+.payment-success-icon {
+    width: 82px;
+    height: 82px;
+    margin: 0 auto 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: rgba(110, 219, 161, 0.15);
+    color: #218653;
+    border: 2px solid #6EDBA1;
+    font-size: 38px;
+    font-weight: 700;
+    box-shadow: 0 0 25px rgba(110, 219, 161, 0.18);
+}
+
+.payment-empty-card:has(.payment-success-icon) {
+    width: 100%;
+    max-width: 620px;
+    margin: 50px auto;
+    padding: 40px 35px;
+    text-align: center;
+    border-radius: 24px;
+    background: var(--card-background, #ffffff);
+    box-shadow: 0 12px 40px rgba(0, 0, 0, 0.08);
+}
+
+.payment-empty-card:has(.payment-success-icon) h2 {
+    margin-bottom: 14px;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-color, #222);
+}
+
+.payment-empty-card:has(.payment-success-icon) > p {
+    max-width: 460px;
+    margin: 0 auto 28px;
+    font-size: 14px;
+    line-height: 1.8;
+    color: var(--secondary-text, #777);
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-booking-id {
+    margin: 25px 0;
+    padding: 18px;
+    border: 1px dashed #6EDBA1;
+    border-radius: 14px;
+    background: rgba(110, 219, 161, 0.08);
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-booking-id small {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: #777;
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-booking-id strong {
+    font-size: 24px;
+    color: #218653;
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-summary-details {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 25px 0;
+    text-align: left;
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-summary-details > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 15px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.07);
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-summary-details > div:last-child {
+    border-bottom: none;
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-summary-details span {
+    font-size: 13px;
+    color: var(--secondary-text, #777);
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-summary-details strong {
+    font-size: 13px;
+    color: var(--text-color, #222);
+    text-align: right;
+    overflow-wrap: anywhere;
+}
+
+.payment-empty-card:has(.payment-success-icon) .payment-pending-status {
+    color: #d99a16 !important;
+    font-weight: 700;
+}
+
+.payment-empty-card:has(.payment-success-icon) > button {
+    width: 100%;
+    margin-top: 15px;
+    padding: 14px 20px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #F28C28, #F5A044);
+    color: #fff;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.payment-empty-card:has(.payment-success-icon) > button:hover {
+    background: linear-gradient(135deg, #E77917, #F28C28);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(242, 140, 40, 0.25);
+}
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 576px) {
+
+    .payment-empty-card:has(.payment-success-icon) {
+        margin: 25px auto;
+        padding: 28px 20px;
+        border-radius: 18px;
+    }
+
+    .payment-empty-card:has(.payment-success-icon) h2 {
+        font-size: 23px;
+    }
+
+    .payment-success-icon {
+        width: 68px;
+        height: 68px;
+        font-size: 32px;
+    }
+
+    .payment-empty-card:has(.payment-success-icon) .payment-summary-details > div {
+        align-items: flex-start;
+    }
+
+}
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] .payment-method-option:hover {
+    border-color: #F28C28;
+    background: rgba(242, 140, 40, 0.08);
+}
+
+[data-theme="dark"] .payment-method-option.selected {
+    border-color: #F28C28;
+    background: rgba(242, 140, 40, 0.12);
+}
+
+[data-theme="dark"] .payment-form-card .form-group input:focus {
+    border-color: #F28C28;
+    box-shadow: 0 0 0 3px rgba(242, 140, 40, 0.15);
+}

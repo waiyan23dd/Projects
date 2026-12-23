@@ -1,0 +1,279 @@
+/* =========================================
+   DASHBOARD PAGE
+========================================= */
+
+.dashboard-page {
+    width: 100%;
+    min-width: 0;
+}
+
+/* =========================================
+   ANALYTICS GRID
+========================================= */
+
+.dashboard-analytics {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin: 22px 0;
+}
+
+/* =========================================
+   ANALYTICS PANEL
+========================================= */
+
+.analytics-panel {
+    min-width: 0;
+    padding: 20px;
+    overflow: hidden;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.analytics-panel:hover {
+    box-shadow: 0 5px 20px rgba(25, 70, 45, 0.06);
+}
+
+/* =========================================
+   ANALYTICS HEADER
+========================================= */
+
+.analytics-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.analytics-title {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.analytics-title h2 {
+    font-size: 16px;
+    font-weight: 650;
+    color: var(--ink);
+    margin: 0;
+}
+
+.analytics-heading p {
+    font-size: 12px;
+    color: var(--muted);
+    margin: 7px 0 0;
+    line-height: 1.5;
+}
+
+/* =========================================
+   ANALYTICS ICONS
+========================================= */
+
+.analytics-icon {
+    width: 37px;
+    height: 37px;
+    min-width: 37px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.analytics-icon.green {
+    background: #e6f7ed;
+    color: #218653;
+}
+
+.analytics-icon.orange {
+    background: #fff2e4;
+    color: #f28c28;
+}
+
+.analytics-icon.blue {
+    background: #e9f1ff;
+    color: #4285f4;
+}
+
+.analytics-icon.purple {
+    background: #f1eaff;
+    color: #8b5cf6;
+}
+
+/* =========================================
+   PERIOD BADGE
+========================================= */
+
+.analytics-period {
+    padding: 6px 10px;
+    border-radius: 7px;
+    background: var(--green-light);
+    color: var(--green);
+    font-size: 11px;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+/* =========================================
+   CHART CONTAINER
+========================================= */
+
+.chart-container {
+    width: 100%;
+    height: 260px;
+    min-width: 0;
+    position: relative;
+}
+
+.donut-container {
+    height: 280px;
+}
+
+.direction-chart {
+    height: 180px;
+}
+
+/* =========================================
+   EMPTY CHART STATE
+========================================= */
+
+.chart-empty {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: var(--muted);
+    font-size: 13px;
+    background: var(--surface);
+    border-radius: 10px;
+}
+
+.chart-empty svg {
+    opacity: 0.45;
+}
+
+/* =========================================
+   RECHARTS CUSTOMIZATION
+========================================= */
+
+.chart-container .recharts-wrapper {
+    max-width: 100%;
+}
+
+.chart-container .recharts-cartesian-axis-tick-value {
+    font-family: Inter, sans-serif;
+}
+
+.chart-container .recharts-legend-item-text {
+    color: var(--muted) !important;
+    font-size: 11px;
+}
+
+.chart-container .recharts-tooltip-wrapper {
+    outline: none;
+}
+
+.chart-container .recharts-default-tooltip {
+    border-radius: 10px !important;
+}
+
+.chart-container .recharts-cartesian-grid-horizontal line,
+.chart-container .recharts-cartesian-grid-vertical line {
+    stroke: var(--line);
+}
+
+/* =========================================
+   DIRECTION PANEL
+========================================= */
+
+.direction-panel {
+    grid-column: span 2;
+}
+
+/* =========================================
+   RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1100px) {
+    .dashboard-analytics {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 15px;
+    }
+}
+
+@media (max-width: 850px) {
+    .dashboard-analytics {
+        grid-template-columns: 1fr;
+    }
+
+    .direction-panel {
+        grid-column: span 1;
+    }
+}
+
+@media (max-width: 600px) {
+    .dashboard-analytics {
+        gap: 14px;
+        margin: 16px 0;
+    }
+
+    .analytics-panel {
+        padding: 15px;
+    }
+
+    .analytics-heading {
+        margin-bottom: 15px;
+    }
+
+    .analytics-title {
+        gap: 8px;
+    }
+
+    .analytics-title h2 {
+        font-size: 14px;
+    }
+
+    .analytics-heading p {
+        font-size: 11px;
+    }
+
+    .analytics-icon {
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+    }
+
+    .analytics-period {
+        padding: 5px 8px;
+        font-size: 10px;
+    }
+
+    .chart-container {
+        height: 230px;
+    }
+
+    .donut-container {
+        height: 260px;
+    }
+
+    .direction-chart {
+        height: 190px;
+    }
+}
+/* Fix Recharts wrapper width */
+.chart-container .recharts-responsive-container {
+    width: 100% !important;
+    min-width: 0 !important;
+}
+
+.chart-container .recharts-responsive-container > div {
+    width: 100% !important;
+    height: 100% !important;
+}
+
+.chart-container .recharts-wrapper {
+    width: 100% !important;
+    max-width: 100% !important;
+}

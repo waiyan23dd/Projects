@@ -1,0 +1,602 @@
+/* =========================================
+   ABOUT PAGE
+========================================= */
+
+.about-page {
+    min-height: 100vh;
+    background: var(--background-color, #F3F8F5);
+    color: var(--text-color, #26382D);
+    overflow: hidden;
+}
+
+
+/* =========================================
+   COMMON
+========================================= */
+
+.about-label {
+    display: inline-block;
+    color: #218653;
+    background: rgba(110, 219, 161, 0.15);
+    padding: 8px 15px;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+}
+
+.about-section-heading {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 45px;
+}
+
+.about-section-heading h2 {
+    font-size: 36px;
+    font-weight: 800;
+    line-height: 1.3;
+    margin: 18px 0;
+    color: var(--text-color, #26382D);
+}
+
+.about-section-heading h2 span {
+    color: #218653;
+}
+
+.about-section-heading > p {
+    color: var(--muted-color, #758279);
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.about-hero {
+    min-height: 470px;
+    padding: 75px 8%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 50px;
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(110, 219, 161, 0.25),
+            transparent 35%
+        ),
+        var(--card-background, #FFFFFF);
+}
+
+.about-hero-content {
+    max-width: 600px;
+}
+
+.about-hero-content h1 {
+    font-size: clamp(38px, 5vw, 58px);
+    font-weight: 850;
+    line-height: 1.15;
+    margin: 25px 0 20px;
+    color: var(--text-color, #26382D);
+}
+
+.about-hero-content h1 span {
+    color: #218653;
+}
+
+.about-hero-content > p {
+    max-width: 510px;
+    font-size: 16px;
+    line-height: 1.9;
+    color: var(--muted-color, #758279);
+    margin-bottom: 30px;
+}
+
+.about-primary-btn {
+    border: none;
+    border-radius: 10px;
+    padding: 14px 27px;
+    background: #F28C28;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.about-primary-btn:hover {
+    background: #E77917;
+    transform: translateY(-3px);
+}
+
+.about-hero-decoration {
+    width: 330px;
+    height: 300px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(
+        135deg,
+        rgba(110, 219, 161, 0.35),
+        rgba(33, 134, 83, 0.12)
+    );
+    border-radius: 35% 65% 60% 40% / 40% 40% 60% 60%;
+}
+
+.about-car-card {
+    width: 245px;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 20px;
+    background: #FFFFFF;
+    box-shadow: 0 15px 40px rgba(33, 134, 83, 0.12);
+}
+
+.about-car-icon {
+    font-size: 65px;
+    margin-bottom: 15px;
+}
+
+.about-car-card h3 {
+    color: #218653;
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.about-car-card p {
+    color: #7B897F;
+    font-size: 13px;
+    line-height: 1.6;
+}
+
+
+/* =========================================
+   INTRODUCTION
+========================================= */
+
+.about-intro {
+    padding: 85px 20px;
+    max-width: 900px;
+    margin: auto;
+    text-align: center;
+}
+
+.about-intro .about-section-heading {
+    margin-bottom: 25px;
+}
+
+.about-intro-text {
+    font-size: 16px;
+    line-height: 2;
+    color: var(--muted-color, #758279);
+}
+
+
+/* =========================================
+   MISSION & VISION
+========================================= */
+
+.about-mission-section {
+    padding: 20px 8% 85px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 25px;
+}
+
+.about-info-card {
+    background: var(--card-background, #FFFFFF);
+    border: 1px solid var(--border-color, #E5EDE7);
+    border-radius: 18px;
+    padding: 35px;
+    transition: 0.3s ease;
+}
+
+.about-info-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 35px rgba(33, 134, 83, 0.09);
+}
+
+.about-info-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(110, 219, 161, 0.18);
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.about-info-card h3 {
+    color: #218653;
+    font-size: 23px;
+    margin-bottom: 15px;
+}
+
+.about-info-card p {
+    color: var(--muted-color, #758279);
+    font-size: 14px;
+    line-height: 1.9;
+}
+
+
+/* =========================================
+   WHY CHOOSE US
+========================================= */
+
+.about-why-section {
+    padding: 85px 8%;
+    background: rgba(110, 219, 161, 0.08);
+}
+
+.about-features {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.about-feature-card {
+    background: var(--card-background, #FFFFFF);
+    border: 1px solid var(--border-color, #E5EDE7);
+    border-radius: 16px;
+    padding: 28px 22px;
+    transition: 0.3s ease;
+}
+
+.about-feature-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 15px 35px rgba(33, 134, 83, 0.09);
+}
+
+.about-feature-icon {
+    width: 55px;
+    height: 55px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 14px;
+    background: rgba(110, 219, 161, 0.18);
+    font-size: 26px;
+    margin-bottom: 20px;
+}
+
+.about-feature-card h3 {
+    color: var(--text-color, #26382D);
+    font-size: 17px;
+    margin-bottom: 12px;
+}
+
+.about-feature-card p {
+    color: var(--muted-color, #758279);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   HOW IT WORKS
+========================================= */
+
+.about-process-section {
+    padding: 85px 8%;
+}
+
+.about-process-list {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 25px;
+}
+
+.about-process-item {
+    text-align: center;
+    padding: 20px;
+}
+
+.about-process-number {
+    width: 65px;
+    height: 65px;
+    margin: 0 auto 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    background: #218653;
+    color: #FFFFFF;
+    font-size: 23px;
+    font-weight: 800;
+    box-shadow: 0 8px 20px rgba(33, 134, 83, 0.18);
+}
+.about-process-number i{
+    line-height: 1;
+}
+
+.about-process-item h3 {
+    font-size: 17px;
+    color: var(--text-color, #26382D);
+    margin-bottom: 12px;
+}
+
+.about-process-item p {
+    color: var(--muted-color, #758279);
+    font-size: 13px;
+    line-height: 1.8;
+}
+
+
+/* =========================================
+   CALL TO ACTION
+========================================= */
+
+.about-cta {
+    margin: 0 8% 75px;
+    padding: 45px 50px;
+    border-radius: 22px;
+    background: linear-gradient(120deg, #218653, #35A66F);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.about-cta .about-label {
+    color: #FFFFFF;
+    background: rgba(255, 255, 255, 0.15);
+}
+
+.about-cta h2 {
+    color: #FFFFFF;
+    font-size: 30px;
+    font-weight: 800;
+    margin: 15px 0 10px;
+}
+
+.about-cta p {
+    color: rgba(255, 255, 255, 0.85);
+    font-size: 14px;
+    line-height: 1.8;
+}
+
+.about-cta-btn {
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    border: none;
+    border-radius: 10px;
+    padding: 15px 25px;
+    background: #F28C28;
+    color: #FFFFFF;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.about-cta-btn:hover {
+    background: #E77917;
+    transform: translateY(-3px);
+}
+
+.about-cta-btn span {
+    font-size: 20px;
+}
+
+
+/* =========================================
+   DARK MODE
+========================================= */
+
+[data-theme="dark"] .about-hero {
+    background:
+        radial-gradient(
+            circle at 85% 30%,
+            rgba(110, 219, 161, 0.10),
+            transparent 35%
+        ),
+        var(--card-background);
+}
+
+[data-theme="dark"] .about-info-card,
+[data-theme="dark"] .about-feature-card {
+    background: var(--card-background);
+    border-color: var(--border-color);
+}
+
+[data-theme="dark"] .about-car-card {
+    background: var(--card-background);
+}
+
+[data-theme="dark"] .about-why-section {
+    background: rgba(110, 219, 161, 0.05);
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 992px) {
+    .about-hero {
+        padding: 65px 6%;
+    }
+
+    .about-features {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-process-list {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .about-mission-section {
+        padding-left: 6%;
+        padding-right: 6%;
+    }
+}
+
+@media (max-width: 768px) {
+    .about-hero {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .about-hero-content > p {
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .about-hero-decoration {
+        width: 280px;
+        height: 250px;
+    }
+
+    .about-section-heading h2 {
+        font-size: 29px;
+    }
+
+    .about-mission-section {
+        grid-template-columns: 1fr;
+    }
+
+    .about-cta {
+        margin-left: 5%;
+        margin-right: 5%;
+        padding: 35px 25px;
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .about-cta h2 {
+        font-size: 25px;
+    }
+}
+
+@media (max-width: 480px) {
+    .about-hero {
+        padding: 55px 20px;
+    }
+
+    .about-hero-content h1 {
+        font-size: 36px;
+    }
+
+    .about-features {
+        grid-template-columns: 1fr;
+    }
+
+    .about-process-list {
+        grid-template-columns: 1fr;
+    }
+
+    .about-intro {
+        padding: 65px 22px;
+    }
+
+    .about-info-card {
+        padding: 25px;
+    }
+
+    .about-why-section,
+    .about-process-section {
+        padding: 65px 20px;
+    }
+
+    .about-cta {
+        margin-bottom: 50px;
+    }
+}
+/* CONTACT FOOTER */
+
+.about-footer {
+    background: #13271e;
+    color: #ffffff;
+    padding: 55px 8% 20px;
+    margin-top: 50px;
+}
+
+.about-footer-container {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 40px;
+    max-width: 1200px;
+    margin: auto;
+}
+
+.about-footer h2 {
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.about-footer h3 {
+    font-size: 18px;
+    margin-bottom: 20px;
+}
+
+.about-footer-brand p {
+    color: #b8c8be;
+    line-height: 1.8;
+    max-width: 350px;
+}
+
+.about-footer-contact p {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    color: #b8c8be;
+    margin-bottom: 15px;
+}
+
+.about-footer-contact i {
+    color: #6edba1;
+    font-size: 17px;
+}
+
+.about-footer-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.about-footer-links button {
+    background: none;
+    border: none;
+    color: #b8c8be;
+    padding: 5px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.about-footer-links button:hover {
+    color: #6edba1;
+    padding-left: 5px;
+}
+
+.about-footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.15);
+    margin-top: 40px;
+    padding-top: 20px;
+    text-align: center;
+}
+
+.about-footer-bottom p {
+    color: #9eafa4;
+    font-size: 13px;
+    margin: 0;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 768px) {
+    .about-footer-container {
+        grid-template-columns: 1fr;
+        gap: 30px;
+    }
+
+    .about-footer {
+        padding: 40px 6% 20px;
+    }
+}
